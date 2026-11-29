@@ -1,24 +1,16 @@
-name: Mise à jour des sondages et déploiement
+name: Mise à jour des sondages
 
 on:
   schedule:
     # Deux fois par jour : 05:17 et 16:17 UTC (06:17/07:17 et 17:17/18:17 à Paris selon la saison)
     - cron: '17 5,16 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'site/**'
-      - 'scripts/**'
-      - '.github/workflows/update.yml'
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: update-polls
   cancel-in-progress: false
 
 jobs:
@@ -41,6 +33,7 @@ jobs:
       - name: Récupérer les sondages
         run: python scripts/update_polls.py
 
+      # Le push déclenche le redéploiement automatique sur Vercel.
       - name: Enregistrer les données si elles ont changé
         run: |
           if git diff --quiet -- site/data/polls.json; then
@@ -52,19 +45,3 @@ jobs:
             git commit -m "Données : mise à jour automatique des sondages"
             git push
           fi
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
-  deploy:
-    needs: update
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
