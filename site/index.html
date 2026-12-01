@@ -460,5 +460,15 @@ fetch('data/polls.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new
 }).catch(e => { $('lede').textContent = 'Impossible de charger les données (' + e.message + ').'; });
 })();
 </script>
+<script>
+  // Vercel Web Analytics (cookieless), loaded only when served by Vercel.
+  if (/\.vercel\.app$/.test(location.hostname)) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var s = document.createElement("script");
+    s.defer = true;
+    s.src = "/_vercel/insights/script.js";
+    document.head.appendChild(s);
+  }
+</script>
 </body>
 </html>
