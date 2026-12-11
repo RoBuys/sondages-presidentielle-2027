@@ -52,3 +52,13 @@ class ParserTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PollsterNameTest(unittest.TestCase):
+    def test_clean_pollster(self):
+        from update_polls import clean_pollster
+        for raw, exp in [("Ifoppour LCI et Le Figaro", "Ifop"), ("Ipsospour le CEVIPOF, Le Monde", "Ipsos"),
+                         ("Cluster17pour Politico", "Cluster17"), ("Cluster 17", "Cluster17"),
+                         ("OpinonWay", "OpinionWay"), ("Opinionway", "OpinionWay"),
+                         ("Harris Interactive pour M6", "Harris Interactive"), ("Elabe", "Elabe")]:
+            self.assertEqual(clean_pollster(raw), exp)

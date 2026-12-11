@@ -71,6 +71,20 @@ def clean_name(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"\(.*?\)", "", s)).strip()
 
 
+CANON = {"opinionway": "OpinionWay", "opinonway": "OpinionWay", "cluster 17": "Cluster17",
+         "cluster17": "Cluster17", "yougov": "YouGov", "ifop-fiducial": "Ifop"}
+
+
+def clean_pollster(s: str) -> str:
+    """Garde le seul nom de l'institut : « Ifoppour LCI et Le Figaro » -> « Ifop »."""
+    s = clean(s)
+    m = re.match(r"^(.+?)\s*pour(?=\s|$)", s, flags=re.I)
+    if m:
+        s = m.group(1)
+    s = s.strip(" ,;·-")
+    return CANON.get(s.lower(), s)
+
+
 def parse_cell(text: str, column: str) -> dict[str, float]:
     """Retourne {candidat: valeur} pour une cellule de résultat."""
     out: dict[str, float] = {}
@@ -165,7 +179,7 @@ def parse_html(html: str, min_year: int = 2025) -> tuple[list[dict], dict]:
             if not pollster or not iso:
                 stats["skipped_rows"] += 1
                 continue
-            pollster = re.sub(r"^Opinionway$", "OpinionWay", pollster)
+            pollster = clean_pollster(pollster)
             sample = int(re.sub(r"\D", "", sample_txt or "") or 0) or None
 
             if new_poll or poll_key is None:
