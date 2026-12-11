@@ -1,4 +1,4 @@
-{"generated_at": "2026-12-10T20:58:11+00:00", "source": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027", "polls": 78, "scenarios": 326,"rows":[
+{"generated_at": "2026-12-11T19:20:51+00:00", "source": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027", "polls": 78, "scenarios": 326,"rows":[
 {"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":1,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Arthaud","value":1.0},
 {"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":1,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Mélenchon","value":18.0},
 {"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":1,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Roussel","value":1.0},
@@ -25,7 +25,7 @@
 {"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":2,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Dupont-Aignan","value":1.0},
 {"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":2,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Le Pen","value":34.0},
 {"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":2,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Zemmour","value":3.0},
-{"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":2,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Riner","value":1.0},
+{"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":2,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Riner","value":0.5},
 {"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":3,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Arthaud","value":1.0},
 {"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":3,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Mélenchon","value":18.0},
 {"poll_id":"2026-12-09-opinionwaypour-les-chos-et-radio-classique-1","scenario":3,"pollster":"OpinionWaypour Les Échos et Radio Classique","date":"2026-12-09","sample":945,"candidate":"Roussel","value":2.0},
