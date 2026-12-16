@@ -1,4 +1,17 @@
-{"generated_at": "2026-12-12T20:50:35+00:00", "source": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027", "polls": 79, "scenarios": 331,"rows":[
+{"generated_at": "2026-12-16T01:19:30+00:00", "source": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027", "polls": 80, "scenarios": 332,"rows":[
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Arthaud","value":0.5},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Mélenchon","value":19.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Roussel","value":1.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Glucksmann","value":12.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Attal","value":2.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Philippe","value":7.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Villepin","value":2.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Retailleau","value":3.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Lisnard","value":18.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Dupont-Aignan","value":1.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Le Pen","value":32.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Zemmour","value":2.0},
+{"poll_id":"2026-12-15-opinionway-1","scenario":1,"pollster":"OpinionWay","date":"2026-12-15","sample":1032,"candidate":"Riner","value":1.0},
 {"poll_id":"2026-12-11-elabe-1","scenario":1,"pollster":"Elabe","date":"2026-12-11","sample":1420,"candidate":"Arthaud","value":1.0},
 {"poll_id":"2026-12-11-elabe-1","scenario":1,"pollster":"Elabe","date":"2026-12-11","sample":1420,"candidate":"Mélenchon","value":17.0},
 {"poll_id":"2026-12-11-elabe-1","scenario":1,"pollster":"Elabe","date":"2026-12-11","sample":1420,"candidate":"Roussel","value":1.5},
