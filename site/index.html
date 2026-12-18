@@ -100,9 +100,9 @@ a{color:inherit}
 
 <h2 id="sondages">Sondages un par un</h2>
 <div class="card"><div class="tablewrap"><table>
-<thead><tr><th class="l">Date</th><th class="l">Institut</th><th>Échantillon</th><th>Scénarios</th><th>Le Pen</th><th>Bardella</th><th>Mélenchon</th><th>Glucksmann</th><th>Philippe</th><th>Attal</th><th>Retailleau</th><th>Lisnard</th></tr></thead>
+<thead id="pollhead"></thead>
 <tbody id="pollbody"></tbody></table></div>
-<p class="note">Valeur moyenne sur les scénarios où le candidat est testé ; « — » si le candidat n’est pas testé dans ce sondage.</p></div>
+<p class="note">Colonnes classées par score moyen décroissant sur la sélection (Bardella exclu, il ne se présente pas) ; valeur moyenne sur les scénarios où le candidat est testé, « — » s’il n’est pas testé.</p></div>
 
 <h2 id="explorer">Explorer les sondages avec SandDance</h2>
 <div class="card">
@@ -132,7 +132,8 @@ const MS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.',
 const ML = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const ORDER = ['Le Pen','Bardella','Mélenchon','Philippe','Glucksmann','Attal','Retailleau','Lisnard','Tondelier','Roussel','Zemmour','Dupont-Aignan','Arthaud','Poutou','Villepin','Faure','Hollande','Ruffin'];
 const DEF_C = ['Le Pen','Bardella','Mélenchon','Philippe','Glucksmann','Attal','Retailleau'];
-const TABLE_COLS = ['Le Pen','Bardella','Mélenchon','Glucksmann','Philippe','Attal','Retailleau','Lisnard'];
+const HIDDEN = ['Bardella'];            // ne se présente pas : exclu des tableaux
+const TABLE_N = 8;                      // nombre de candidats affichés dans le tableau sondage par sondage
 const PALETTE = {
   light: {'Le Pen':'#0b3c6f','Bardella':'#4c9bd6','Mélenchon':'#d55e00','Philippe':'#d49a00','Glucksmann':'#cc79a7','Attal':'#009e73','Retailleau':'#6a3d9a','Lisnard':'#8c6d31'},
   dark:  {'Le Pen':'#6aa9e6','Bardella':'#9bcdf5','Mélenchon':'#ff8a3d','Philippe':'#f2c14e','Glucksmann':'#e79bc6','Attal':'#3ccf9f','Retailleau':'#b48be0','Lisnard':'#c9a45c'}
@@ -215,13 +216,18 @@ function matrixOf(series) {
   for (const r of series) { if (!state.cands.includes(r.candidate)) continue; add(r.candidate, r.pollster, r.value); add(r.candidate, 'Tous instituts', r.value); }
   return [...m.values()].map(o => ({ candidate: o.candidate, pollster: o.pollster, value: Math.round(o.sum / o.n * 10) / 10, polls: o.n }));
 }
-function pollRowsOf(series) {
+function rankedCands(series) {
+  const a = new Map();
+  for (const r of series) { if (HIDDEN.includes(r.candidate)) continue; const o = a.get(r.candidate) || { s: 0, n: 0 }; o.s += r.value; o.n++; a.set(r.candidate, o); }
+  return [...a].map(([c, o]) => [c, o.s / o.n]).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0], 'fr')).map(x => x[0]);
+}
+function pollRowsOf(series, cols) {
   const m = new Map();
   for (const r of series) {
     let o = m.get(r.poll_id);
-    if (!o) { o = { poll_id: r.poll_id, date: r.date, pollster: r.pollster, sample: r.sample, scenarios: 0 }; for (const c of TABLE_COLS) o[c] = null; m.set(r.poll_id, o); }
+    if (!o) { o = { poll_id: r.poll_id, date: r.date, pollster: r.pollster, sample: r.sample, scenarios: 0 }; for (const c of cols) o[c] = null; m.set(r.poll_id, o); }
     o.scenarios = Math.max(o.scenarios, r.scenarios);
-    if (TABLE_COLS.includes(r.candidate)) o[r.candidate] = r.value;
+    if (cols.includes(r.candidate)) o[r.candidate] = r.value;
   }
   return [...m.values()].sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (a.poll_id < b.poll_id ? -1 : 1));
 }
@@ -354,9 +360,11 @@ function renderChart(inwin, series) {
 }
 function renderMatrix(series) {
   const el = $('matrix');
-  const data = matrixOf(series);
+  const data = matrixOf(series).filter(r => !HIDDEN.includes(r.candidate));
   if (!data.length) { el.textContent = 'Aucune donnée pour cette sélection.'; return; }
-  const cs = [...new Set(data.map(r => r.candidate))].sort((a, b) => { const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'fr'); });
+  const cs = [...new Set(data.map(r => r.candidate))];
+  const tot = c => { const r = data.find(z => z.candidate === c && z.pollster === 'Tous instituts'); return r ? r.value : -1; };
+  cs.sort((a, b) => tot(b) - tot(a) || a.localeCompare(b, 'fr'));
   const ps = ['Tous instituts', ...[...new Set(data.map(r => r.pollster))].filter(z => z !== 'Tous instituts').sort()];
   const map = new Map(data.map(r => [r.candidate + '|' + r.pollster, r]));
   const mx = d3.max(data, r => r.value) || 1;
@@ -377,12 +385,16 @@ function renderMatrix(series) {
   el.replaceChildren(t);
 }
 function renderPollTable(series) {
-  $('pollbody').replaceChildren(...pollRowsOf(series).map(r => {
+  const cols = rankedCands(series).slice(0, TABLE_N);
+  const hr = document.createElement('tr');
+  for (const [t, l] of [['Date', 1], ['Institut', 1], ['Échantillon', 0], ['Scénarios', 0], ...cols.map(c => [c, 0])]) { const th = document.createElement('th'); if (l) th.className = 'l'; th.textContent = t; hr.append(th); }
+  $('pollhead').replaceChildren(hr);
+  $('pollbody').replaceChildren(...pollRowsOf(series, cols).map(r => {
     const tr = document.createElement('tr');
     const mk = (txt, l) => { const td = document.createElement('td'); if (l) td.className = 'l'; td.textContent = txt; tr.append(td); };
     mk(fmtShort(parse(r.date)), true); mk(r.pollster, true);
     mk(r.sample ? r.sample.toLocaleString('fr-FR') : '—'); mk(String(r.scenarios));
-    for (const c of TABLE_COLS) mk(r[c] == null ? '—' : nf(r[c]));
+    for (const c of cols) mk(r[c] == null ? '—' : nf(r[c]));
     return tr;
   }));
 }
